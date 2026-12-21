@@ -2,6 +2,8 @@
 
 A two-screen React Native app for field agents. Record a shop, outcome and optional note without a signal. Today's list shows the newest visits first and tracks each upload separately.
 
+[Watch the demo (MP4, 23 MB)](https://raw.githubusercontent.com/Ayyappa30/DukaanLog/main/docs/demo.mp4)
+
 <img src="docs/today.png" width="270" alt="Today on iPhone"> <img src="docs/visit.png" width="270" alt="Log visit form">
 
 ## Run locally
@@ -43,7 +45,7 @@ The tests use Node SQLite to exercise the same queue SQL as the app, including a
 
 ## Scope and next steps
 
-Built with Codex using Expo, TypeScript and SQLite. The assessment prioritizes offline recovery, so the extra work went into repeatable failure simulation and queue tests. No demo screen recording is included.
+Built with Codex using Expo, TypeScript and SQLite. The assessment prioritizes offline recovery, so the extra work went into repeatable failure simulation and queue tests.
 
 Next I would replace the stub with an authenticated, idempotent endpoint, distinguish permanent errors from transient ones, and test process termination on physical devices. Sync currently requires the app to be open. For larger datasets I would move queries off the UI thread and schedule checks at the next retry deadline.
 
