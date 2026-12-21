@@ -6,6 +6,16 @@ A two-screen React Native app for field agents. Record a shop, outcome and optio
 
 <img src="docs/today.png" width="270" alt="Today on iPhone"> <img src="docs/visit.png" width="270" alt="Log visit form">
 
+## What sets DukaanLog apart
+
+Imagine an agent logs two visits just before closing time. Signal returns, the first upload fails, and the agent heads home. What happens to those two records?
+
+- **The second visit can sync immediately.** Each visit has its own retry deadline. The agent can move on while the first visit waits for another attempt.
+- **Pending visits carry over to the next day.** When the agent opens the app tomorrow, today’s list starts fresh. Yesterday’s pending visit is still eligible to sync.
+- **A lost response is safe to retry.** If the local stub recorded the visit just before the app closed, the next attempt reuses the same ID. The stub keeps one receipt per visit.
+
+I built [failure controls](#try-a-failure-in-under-a-minute) into the development app so reviewers can reproduce the first scenario without disconnecting Expo. The [SQLite tests](tests/queue.mjs) also cover midnight rollover, overlapping sync attempts and recovery after reopening the database.
+
 ## Run locally
 
 Use Node 22.19 or later and npm. Install Expo Go compatible with Expo SDK 58 on your device or simulator.
@@ -51,6 +61,6 @@ Next I would replace the stub with an authenticated, idempotent endpoint, distin
 
 ## Photos and video
 
-On **Log a visit**, take a shop photo and record a short video, or use **Library** for either attachment. Allow camera and microphone access when prompted. Use a physical phone for capture and the library for simulator testing. Preview or remove attachments before saving. Tap **View video** on a saved visit for playback.
+On **Log a visit**, take a shop photo and record a short video, or use **Choose photo** and **Choose video** to attach existing files. Allow camera and microphone access when prompted. Use a physical phone for capture and the library for simulator testing. Preview or remove attachments before saving. Tap **View video** on a saved visit for playback.
 
 The app copies each attachment into its documents directory before saving the visit. SQLite stores filenames so files remain accessible after a restart. Existing visits migrate automatically. The local mock acknowledges the filenames only. Media stays on the device and is lost if the app data is cleared.
