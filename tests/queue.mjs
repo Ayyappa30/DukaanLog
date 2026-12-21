@@ -89,3 +89,36 @@ test("yesterday leaves the list but stays in the queue", async () => {
   await q.sync(yes, idle);
   assert.equal(q.pending(), 0);
 });
+test("existing visits survive migration and both media references survive restart and retry", async () => {
+  const path = join(mkdtempSync(join(tmpdir(), "media-")), "old.db");
+  const db = new DatabaseSync(path);
+  db.exec(
+    "CREATE TABLE visits(id TEXT PRIMARY KEY DEFAULT (hex(randomblob(16))),shop TEXT,outcome TEXT,note TEXT,created INTEGER,synced INTEGER DEFAULT 0,failures INTEGER DEFAULT 0,due INTEGER DEFAULT 0)",
+  );
+  db.prepare("INSERT INTO visits(shop,created,synced) VALUES('Old',?,1)").run(
+    Date.now(),
+  );
+  db.close();
+  const q = open(
+    () => {
+      throw Error();
+    },
+    Date.now,
+    path,
+  );
+  assert.equal(q.today()[0].photo, "");
+  const media = { photo: "shop.jpg", video: "shop.mov" };
+  q.save("New", "Closed", "", media);
+  await q.sync(yes, idle);
+  q.close();
+  const received = [];
+  const next = open(
+    ({ photo, video }) => received.push({ photo, video }),
+    Date.now,
+    path,
+  );
+  await next.sync(yes, idle, true);
+  assert.deepEqual(received, [media]);
+  assert.equal(next.today().length, 2);
+  next.close();
+});

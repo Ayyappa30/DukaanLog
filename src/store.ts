@@ -8,7 +8,7 @@ db.execSync(
 export const demo = { offline: false, fail: false };
 export const queue = createQueue(
   db,
-  async ({ id, shop, outcome, note, created }) => {
+  async ({ id, shop, outcome, note, created, photo, video }) => {
     await new Promise((resolve) => setTimeout(resolve, 750));
     if (demo.fail) {
       demo.fail = false;
@@ -17,7 +17,7 @@ export const queue = createQueue(
     db.runSync(
       "INSERT OR IGNORE INTO receipts VALUES (?,?)",
       id,
-      JSON.stringify({ shop, outcome, note, created }),
+      JSON.stringify({ shop, outcome, note, created, photo, video }),
     );
   },
 );

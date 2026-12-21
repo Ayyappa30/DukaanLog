@@ -43,6 +43,12 @@ The tests use Node SQLite to exercise the same queue SQL as the app, including a
 
 ## Scope and next steps
 
-Built with Codex using Expo, TypeScript and SQLite. The assessment prioritizes offline recovery, so the extra work went into repeatable failure simulation and queue tests. No photo capture or screen recording is included.
+Built with Codex using Expo, TypeScript and SQLite. The assessment prioritizes offline recovery, so the extra work went into repeatable failure simulation and queue tests. No demo screen recording is included.
 
 Next I would replace the stub with an authenticated, idempotent endpoint, distinguish permanent errors from transient ones, and test process termination on physical devices. Sync currently requires the app to be open. For larger datasets I would move queries off the UI thread and schedule checks at the next retry deadline.
+
+## Photos and video
+
+On **Log a visit**, take a shop photo and record a short video, or use **Library** for either attachment. Allow camera and microphone access when prompted. Use a physical phone for capture and the library for simulator testing. Preview or remove attachments before saving. Tap **View video** on a saved visit for playback.
+
+The app copies each attachment into its documents directory before saving the visit. SQLite stores filenames so files remain accessible after a restart. Existing visits migrate automatically. The local mock acknowledges the filenames only. Media stays on the device and is lost if the app data is cleared.

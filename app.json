@@ -22,6 +22,18 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-sqlite", "expo-router"]
+    "plugins": [
+      "expo-sqlite",
+      "expo-router",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take shop photos and videos for visits.",
+          "microphonePermission": "Record sound with shop videos.",
+          "photosPermission": "Attach existing photos and videos to visits."
+        }
+      ]
+    ]
   }
 }

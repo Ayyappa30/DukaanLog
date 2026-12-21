@@ -3,6 +3,8 @@ export type Visit = {
   shop: string;
   outcome: string;
   note: string;
+  photo: string;
+  video: string;
   created: number;
   synced: number;
   failures: number;
@@ -30,15 +32,29 @@ export function createQueue(
     CREATE INDEX IF NOT EXISTS by_date ON visits(created);
     CREATE INDEX IF NOT EXISTS outstanding ON visits(due) WHERE synced=0;
   `);
+  const columns = db.getAllSync<{ name: string }>("PRAGMA table_info(visits)");
+  for (const field of ["photo", "video"]) {
+    if (!columns.some((c) => c.name === field))
+      db.execSync(
+        `ALTER TABLE visits ADD COLUMN ${field} TEXT NOT NULL DEFAULT ''`,
+      );
+  }
   let busy = false;
   return {
-    save(shop: string, outcome: string, note: string) {
+    save(
+      shop: string,
+      outcome: string,
+      note: string,
+      media = { photo: "", video: "" },
+    ) {
       db.runSync(
-        "INSERT INTO visits(shop,outcome,note,created) VALUES(?,?,?,?)",
+        "INSERT INTO visits(shop,outcome,note,created,photo,video) VALUES(?,?,?,?,?,?)",
         shop,
         outcome,
         note,
         now(),
+        media.photo,
+        media.video,
       );
     },
     today() {

@@ -1,3 +1,4 @@
+import { Preview, localUri } from "../media";
 import { useContext, useState } from "react";
 import { View, Text, FlatList, Pressable, Switch } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -134,6 +135,8 @@ export default function Today() {
                 })}
               </Text>
             </View>
+            {!!v.photo && <Preview uri={localUri(v.photo)} video={false} />}
+            {!!v.video && <Preview uri={localUri(v.video)} video />}
             {!!v.note && <Text style={s.small}>{v.note}</Text>}
             <View style={s.row}>
               <Text style={s.pill}>{v.outcome}</Text>

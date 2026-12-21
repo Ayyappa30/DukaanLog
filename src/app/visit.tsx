@@ -13,24 +13,33 @@ import { router } from "expo-router";
 import { queue } from "../store";
 import { controls } from "../log";
 import { s, green, lime } from "../style";
+import { Attachments, persistMedia } from "../media";
 export default function VisitForm() {
   const [shop, setShop] = useState("");
   const [note, setNote] = useState("");
   const [outcome, choose] = useState("");
   const [error, setError] = useState("");
   const saved = useRef(false);
-  function save() {
+  const [media, setMedia] = useState({ photo: "", video: "" });
+  const [saving, setSaving] = useState(false);
+  async function save() {
     if (saved.current) return;
     if (!shop.trim() || !outcome)
       return setError("Enter a shop name and select an outcome.");
+    saved.current = true;
+    setSaving(true);
     try {
-      queue.save(shop.trim(), outcome, note.trim());
+      await persistMedia(media, (names) =>
+        queue.save(shop.trim(), outcome, note.trim(), names),
+      );
     } catch {
+      saved.current = false;
+      setSaving(false);
       return setError(
         "Couldn’t save on this phone. Check storage and try again.",
       );
     }
-    saved.current = true;
+
     controls.reload();
     router.dismissTo("/");
   }
@@ -44,8 +53,30 @@ export default function VisitForm() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ gap: 14, paddingVertical: 18 }}
         >
-          <Pressable onPress={() => router.dismissTo("/")} hitSlop={8}>
-            <Text style={s.small}>‹ Today’s visits</Text>
+          <Pressable
+            onPress={() => router.dismissTo("/")}
+            accessibilityRole="button"
+            accessibilityLabel="Back to today’s visits"
+            hitSlop={8}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              // minHeight: 20,
+              gap: 8,
+            }}
+          >
+            <View
+              style={{
+                width: 12,
+                height: 12,
+                marginLeft: 4,
+                borderLeftWidth: 2.5,
+                borderBottomWidth: 2.5,
+                borderColor: green,
+                transform: [{ rotate: "45deg" }],
+              }}
+            />
+            <Text style={s.small}>Today’s visits</Text>
           </Pressable>
           <Text style={s.title}>Log a visit</Text>
           <Text style={s.bold}>Shop name</Text>
@@ -96,13 +127,21 @@ export default function VisitForm() {
             value={note}
             onChangeText={setNote}
           />
+          <Attachments media={media} change={setMedia} disabled={saving} />
           {!!error && (
             <Text accessibilityRole="alert" style={{ color: "#A3371F" }}>
               {error}
             </Text>
           )}
-          <Pressable accessibilityRole="button" style={s.button} onPress={save}>
-            <Text style={[s.bold, { color: lime }]}>Save visit</Text>
+          <Pressable
+            accessibilityRole="button"
+            style={s.button}
+            disabled={saving}
+            onPress={save}
+          >
+            <Text style={[s.bold, { color: lime }]}>
+              {saving ? "Saving…" : "Save visit"}
+            </Text>
           </Pressable>
           <Text style={[s.small, { textAlign: "center" }]}>
             Saves on this phone • Syncs when online
