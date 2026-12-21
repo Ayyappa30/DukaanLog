@@ -158,7 +158,7 @@ export function Attachments({
                 onPress={() => pick(kind, false)}
                 hitSlop={8}
               >
-                <Text style={s.pill}>Library</Text>
+                <Text style={s.pill}>{kind === "photo" ? "Choose photo" : "Choose video"}</Text>
               </Pressable>
             </View>
           )}

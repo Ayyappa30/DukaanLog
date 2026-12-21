@@ -52,6 +52,7 @@ export default function VisitForm() {
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ gap: 14, paddingVertical: 18 }}
+          showsVerticalScrollIndicator={false}
         >
           <Pressable
             onPress={() => router.dismissTo("/")}
