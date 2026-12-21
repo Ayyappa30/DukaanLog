@@ -1,0 +1,51 @@
+import { StyleSheet } from "react-native";
+export const green = "#104538",
+  lime = "#C3F482",
+  ink = "#142F27";
+export const s = StyleSheet.create({
+  page: { flex: 1, paddingHorizontal: 21, backgroundColor: "#F7F7EF" },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 10,
+  },
+  title: { fontSize: 33, fontWeight: "800", letterSpacing: -1, color: ink },
+  bold: { fontSize: 17, fontWeight: "700", color: ink },
+  small: { fontSize: 14, color: "#50665C", lineHeight: 21 },
+  label: { fontWeight: "700", fontSize: 12, letterSpacing: 1.3, color: green },
+  box: {
+    backgroundColor: "white",
+    borderRadius: 18,
+    padding: 17,
+    gap: 9,
+    borderWidth: 1,
+    borderColor: "#DEE5DA",
+  },
+  button: {
+    backgroundColor: green,
+    borderRadius: 18,
+    padding: 19,
+    alignItems: "center",
+    marginVertical: 12,
+  },
+  input: {
+    fontSize: 17,
+    color: ink,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: "#CBD6CA",
+    borderRadius: 14,
+    backgroundColor: "white",
+  },
+  pill: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 20,
+    overflow: "hidden",
+    fontWeight: "600",
+    fontSize: 13,
+    color: green,
+    backgroundColor: "#E0EEDD",
+  },
+});
